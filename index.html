@@ -14,58 +14,83 @@
 <style data-k>
 /* VOICE: local de ensayo, directo y práctico, como una setlist pegada al suelo.
    IDEA: la setlist con cinta americana roja + el mástil de palisandro del bajo.
-   PICTURE: el metrónomo en grande y un mástil real de 4/5 cuerdas con las notas.
+   PICTURE: la lista de temas en grande; cada tema se abre como su propia hoja.
    COLOUR/TYPE: palisandro #3a2418, hueso #efe6d6, cinta roja #e03a2f; Barlow Condensed + Barlow.
-   LAYOUT: repertorio | metrónomo arriba, mástil a ancho completo debajo; en móvil se apila. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#14100d);--card:light-dark(#fff,#1f1915);--ink:light-dark(#17130f,#f1ebe2);--mut:light-dark(#6d655c,#a89d90);--line:light-dark(#e4dfd7,#342b24);--red:#e03a2f;--wood:#3a2418;--bone:#efe6d6}
+   LAYOUT: una columna clara; metrónomo en panel inferior que solo sale al pedirlo. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#14100d);--card:light-dark(#fff,#211a15);--ink:light-dark(#17130f,#f3ede4);--mut:light-dark(#5f574e,#b3a798);--line:light-dark(#dcd6cc,#3a3029);--soft:light-dark(#ece8e1,#2a221c);--red:#d8332a;--wood:#3a2418;--bone:#efe6d6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,44px)}h2{font-size:26px;margin-bottom:12px}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-nav{display:flex;gap:6px;overflow-x:auto}
-nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-weight:600}
-.tape{display:inline-block;background:var(--red);color:#fff;padding:2px 10px;transform:rotate(-1.5deg);font-family:"Barlow Condensed";font-weight:700}
-.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,40px)}h2{font-size:28px}h3{font-size:20px;margin:0 0 6px}
+.band{padding:clamp(16px,3vw,32px) max(4vw,14px)}
+.wrap{max-width:900px;margin:0 auto}
+.top{background:var(--wood);color:var(--bone);padding:14px max(4vw,14px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.top nav{display:flex;gap:6px;overflow-x:auto}
+.top nav a{flex:none;color:var(--bone);text-decoration:none;padding:8px 14px;border:1px solid #6a4a36;border-radius:99px;font-weight:600;font-size:15px}
+.tape{display:inline-block;background:var(--red);color:#fff;padding:2px 10px;transform:rotate(-1.5deg)}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
 button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:default}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-select,input,textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+select,input,textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:100%}
 textarea{min-height:80px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.song{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
-.song[aria-current=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
-.song .n{font-family:"Barlow Condensed";font-weight:700;font-size:22px;color:var(--mut)}
-.song b{display:block;font-size:17px}.song small{color:var(--mut)}
-.tag{font-size:13px;font-weight:600;white-space:nowrap;padding:2px 8px;border-radius:99px;background:var(--line)}
+.muted{color:var(--mut);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+.chips button{flex:none;border-radius:99px;scroll-snap-align:start}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{opacity:.7;font-weight:500;margin-left:6px}
+.manage{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.manage button{min-height:36px;padding:0 4px;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline}
+.listhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin:18px 0 10px}
+.songs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.song{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.song:hover{border-color:var(--mut)}
+.song .n{font-family:"Barlow Condensed";font-weight:700;font-size:24px;color:var(--red);text-align:center}
+.song b{display:block;font-size:18px;line-height:1.25}.song small{color:var(--mut);font-size:14px}
+.tag{font-size:13px;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:99px;background:var(--soft)}
 .tag.lista{background:#2e7d4f;color:#fff}.tag.ensayando{background:#e8a317;color:#17130f}
-.detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
-.detail pre{white-space:pre-wrap;font:inherit;margin:6px 0;background:var(--bg);padding:10px;border-radius:8px}
-.kv{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut)}.kv strong{color:var(--ink)}
-.muted{color:var(--mut);font-size:14px}
-.metro{display:grid;gap:14px}
-.bpm{display:flex;align-items:center;justify-content:center;gap:14px}
-.big{font-size:clamp(72px,12vw,112px);min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
+.save{font-size:14px;color:var(--mut);margin-top:12px}
+/* página de canción */
+.page{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;padding-bottom:100px}
+.pbar{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;padding:10px max(4vw,14px);background:var(--wood);color:var(--bone)}
+.pbar button{background:#2a1a11;border-color:#5a3a28;color:var(--bone)}
+.pbar h2{flex:1;font-size:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.facts strong{font-size:17px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.actions button{min-height:56px;font-size:16px}
+.actions .wide{grid-column:1/-1;min-height:60px;font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.box pre{margin:0;white-space:pre;overflow-x:auto;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.box p{margin:0;white-space:pre-wrap}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px}.links a{color:var(--red);font-weight:600}
+/* metrónomo: panel inferior */
+.fab{position:fixed;right:max(4vw,14px);bottom:16px;z-index:12;min-height:54px;border-radius:99px;padding:0 20px;background:var(--ink);color:var(--bg);border:0;box-shadow:0 4px 16px #0004;font-size:17px}
+.fab.on{background:var(--red);color:#fff}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:18;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0005;padding:14px max(4vw,16px) 22px;max-height:88vh;overflow-y:auto}
+.sheet .in{max-width:560px;margin:0 auto;display:grid;gap:12px}
+.bpm{display:flex;align-items:center;justify-content:center;gap:16px}
+.big{font-size:clamp(68px,14vw,96px);min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
 .bpm button{width:56px;height:56px;font-size:26px;border-radius:50%;padding:0}
 input[type=range]{accent-color:var(--red);padding:0;border:0;background:none}
-.beats{display:flex;justify-content:center;gap:10px;min-height:28px}
+.beats{display:flex;justify-content:center;gap:10px;min-height:26px}
 .beats i{width:22px;height:22px;border-radius:50%;background:var(--line);transition:transform .06s}
 .beats i.on{background:var(--ink);transform:scale(1.25)}.beats i.acc.on{background:var(--red)}
 @media(prefers-reduced-motion:reduce){.beats i{transition:none}.beats i.on{transform:none}}
-.neck-band{background:var(--wood);color:var(--bone)}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+/* mástil */
+.neck-band{background:var(--wood);color:var(--bone);margin-top:24px}
 .neck-band h2{color:var(--bone)}
 .neck-band select,.neck-band button{background:#2a1a11;border-color:#5a3a28;color:var(--bone)}
-.neck-band label{font-size:14px}
 .scroll{overflow-x:auto;padding-bottom:6px}
-.neck{display:grid;grid-template-columns:58px repeat(13,minmax(54px,1fr));min-width:780px;margin-top:16px;border-radius:6px}
+.neck{display:grid;grid-template-columns:58px repeat(13,minmax(54px,1fr));min-width:780px;margin-top:16px}
 .cell{position:relative;height:50px;display:flex;align-items:center;justify-content:center;border-right:2px solid #b9a98f;background:linear-gradient(#0000 calc(50% - 1px),#c9c2b6 calc(50% - 1px),#c9c2b6 calc(50% + 1px),#0000 calc(50% + 1px))}
 .cell.open{border-right:7px solid var(--bone);background:none}
 .cell.thick{background:linear-gradient(#0000 calc(50% - 2px),#d6cfc2 calc(50% - 2px),#d6cfc2 calc(50% + 2px),#0000 calc(50% + 2px))}
@@ -79,65 +104,48 @@ input[type=range]{accent-color:var(--red);padding:0;border:0;background:none}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px;color:#d8ccb9}
 .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--bone)}
 .legend .r::before{background:var(--red)}
-.scaleline{margin-top:12px;font-family:"Barlow Condensed";font-size:24px;letter-spacing:.5px}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:9;overflow:auto}
+.scaleline{margin-top:12px;font-family:"Barlow Condensed";font-size:24px}
+/* formulario */
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:25;overflow:auto}
 .modal.show{display:flex}
-.modal .card{width:min(560px,100%);display:grid;gap:10px}
-.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-label{display:grid;gap:4px;font-weight:600;font-size:14px}
-.save{font-size:14px;color:var(--mut)}
-.tab{white-space:pre!important;overflow-x:auto;max-height:70vh;overflow-y:auto;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace!important}
-textarea.mono{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:180px;white-space:pre;overflow-x:auto}
-.links a{color:var(--red);font-weight:600}
+.modal .card{background:var(--card);border-radius:14px;padding:18px;width:min(560px,100%);display:grid;gap:10px}
+textarea.mono{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:160px;white-space:pre;overflow-x:auto}
+/* hoja a pantalla completa */
 .full{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
 .full.show{display:flex}
 .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(3vw,12px);border-bottom:1px solid var(--line);background:var(--card)}
 .fbar h2{margin:0;font-size:22px;flex:1 1 160px}
 .fbar button{min-width:44px;padding:0 12px}
 .fbar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-#fpre{flex:1;margin:0;overflow:auto;padding:16px max(3vw,12px) 40vh;white-space:pre;font:var(--fs,16px)/1.45 ui-monospace,Menlo,Consolas,monospace}
-#acts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#acts [data-actadd]{border-style:dashed}
-.cnt{opacity:.7;font-weight:500;margin-left:4px}
+#fpre{flex:1;margin:0;overflow:auto;padding:16px max(3vw,12px) 40vh;white-space:pre;font:var(--fs,18px)/1.5 ui-monospace,Menlo,Consolas,monospace}
 </style>
 </head>
 <body data-k>
-<header class="band" data-k><div class="wrap">
-  <div><h1>Bajo <span class="tape">&amp; banda</span></h1><div class="muted">Repertorio, metrónomo y mástil en un solo sitio</div></div>
-  <nav><a href="#repertorio">Repertorio</a><a href="#metronomo">Metrónomo</a><a href="#mastil">Mástil</a><a href="#afinar">Afinar</a></nav>
+<div id="ui" data-k></div>
+<script type="application/json" id="data" data-k>{"sample": false, "acts": [{"id": "a1", "n": "Actuación diciembre 2026"}, {"id": "a2", "n": "Set list (escuela)"}], "songs": [{"id": "s1", "acts": ["a1"], "t": "Eye of the Tiger", "a": "Survivor", "root": 0, "mode": "menor", "bpm": 109, "sig": "4/4", "status": "ensayando", "est": "PIZARRA DEL PROFE (4/4)\nFm · Gm · Ab · Cm\n\nFm  |  Eb   Bb\nFm  |  Cm   Bb\nFm  |  Eb   Bb\n\nIntro (golpes con toda la banda) · Estrofa · Pre · Estribillo · Estrofa · Estribillo · Puente · Final", "tab": "", "notes": "1º del ensayo. El ritmo de la intro está escrito en la pizarra (foto del 26/11). Golpes de la intro muy juntos con la batería; en la estrofa, corcheas constantes. Tono y BPM aproximados: confirmar con el profe."}, {"id": "s2", "acts": ["a1"], "t": "De Do Do Do, De Da Da Da", "a": "The Police · Popurrí 1/3", "root": 9, "mode": "menor", "bpm": 146, "sig": "4/4", "status": "ensayando", "est": "Popurrí The Police: 1º de 3, enlaza con Roxanne", "tab": "", "notes": "Tono y BPM aproximados: confirmar. Apuntar aquí cómo se pasa a Roxanne."}, {"id": "s3", "acts": ["a1"], "t": "Roxanne", "a": "The Police · Popurrí 2/3", "root": 7, "mode": "menor", "bpm": 134, "sig": "4/4", "status": "ensayando", "est": "Popurrí The Police: 2º de 3, enlaza con Walking on the Moon", "tab": "", "notes": "Aire reggae en las estrofas, el estribillo empuja más. Tono y BPM aproximados: confirmar."}, {"id": "s4", "acts": ["a1"], "t": "Walking on the Moon", "a": "The Police · Popurrí 3/3", "root": 2, "mode": "menor", "bpm": 147, "sig": "4/4", "status": "ensayando", "est": "Popurrí The Police: 3º de 3, cierra el popurrí", "tab": "", "notes": "Riff con mucho espacio: los silencios cuentan tanto como las notas; se siente a medio tiempo. Tono y BPM aproximados: confirmar."}, {"id": "s5", "acts": ["a1"], "t": "Crazy Little Thing Called Love", "a": "Queen", "root": 2, "mode": "mayor", "bpm": 154, "sig": "4/4", "status": "ensayando", "est": "Por anotar", "tab": "", "notes": "Aire rockabilly. Confirmar que es esta la de Queen, y el tono y BPM."}, {"id": "n00", "acts": ["a2"], "t": "Flowers", "a": "Miley Cyrus", "root": 9, "mode": "menor", "bpm": 120, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nINTRO: GUITARRA Am\n\nBLOQUE A) BAJO + GUITARRA + VOZ\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //    E7        //    E7\n\nBLOQUE B) BAJO + GUITARRA + VOZ + BATERÍA\n\n            (Entramos en el 2)\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C    //  F    //  E7\n\nBLOQUE C) BAJO + GUITARRA + VOZ + BATERÍA\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\n\nBLOQUE A) BAJO + GUITARRA + VOZ + BATERIA\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //    E7        //    E7\n\nBLOQUE B) BAJO + GUITARRA + VOZ + BATERÍA\n\n            (Entramos en el 2)\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C    //  F    //  E7\n\nBLOQUE C) BAJO + GUITARRA + VOZ + BATERÍA\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C", "notes": ""}, {"id": "n01", "acts": ["a2"], "t": "One", "a": "U2", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nAm  D2\nF7M  G\nAm  D2\nF7M  G\nC  Am\nF7M  C\nAm\nF7M  C\n\n[Riff]  Am  D2  F7M  G\nAm  D2\nF7M  G\nAm  D2\nF7M  G\nC  Am\nF7M  C\nAm\nF7M  C\nAm  F7M  G\nAm  D2\nF7M  G\nAm  D2\nF7M  G\nC  Am\nF7M  C\nAm\nF7M  C\nC  Am\nC  Am\nC  G\nG  F7M\nF7M  C\nC  Am\nF7M  C\nAm\nF7M  C\nC  Am\nF7M  C\n( C Am  F7M C )\n( C Am  F7M  C )", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100)."}, {"id": "n02", "acts": ["a2"], "t": "Sunny", "a": "Boney M.", "root": 9, "mode": "menor", "bpm": 120, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nINTRO:    UNA VUELTA INSTRUMENTAL\n\nBLOQUE 1) Inicio Am – FIN E7\n\nBLOQUE 2) Inicio Am – FIN F7\n\nBLOQUE 3) Inicio Bbm7 – FIN F#\n\nBLOQUE 4) Inicio B7 – FIN G7\n\nBLOQUE 5) Inicio C7 - (OJO HACEMOS BREAK G7) – FIN DEL TEMA:   C7 + FM + G7", "notes": "Cambia de tono en cada bloque (sube medio tono)."}, {"id": "n03", "acts": ["a2"], "t": "Unchain My Heart", "a": "Joe Cocker (versión)", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nINTRO:   PIANO + GUITARRA + VOZ\nAm7    //    Dm7    //     Am7    //     FMa7    //    E7\n\nBLOQUE A)   +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nBLOQUE A)       +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nBLOQUE B)     +  VOZ\n    Dm7    //        //    Am7    //\n    Dm7    //        //    E7    //\n\nBLOQUE A)     +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\n  BLOQUE A)     SOLO GUITARRA + SAXO\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nBLOQUE B)     +  VOZ\n    Dm7    //        //    Am7    //\n    Dm7    //        //    E7    //\n\nBLOQUE A)     +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nFINAL EN Am (4 compases)", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100)."}, {"id": "n04", "acts": ["a2"], "t": "I Love Rock 'n' Roll", "a": "Joan Jett", "root": 4, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nInicio / Estribillo\n   (riff de bajo: ver la hoja del profe)\n\nEstrofa\nMI        // MI        // MI        // B\nA     B   //  E // A            // A        // A        // A        // B\n\nInicio / Estribillo\n   (riff de bajo: ver la hoja del profe)\n\nEstrofa\nMI        // MI        // MI        // B\nA     B   //  E // A            // A        // A        // A        // B", "notes": "En la hoja: MI. BPM por confirmar (puesto 100)."}, {"id": "n05", "acts": ["a2"], "t": "Zombie", "a": "The Cranberries", "root": 4, "mode": "menor", "bpm": 83, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nBLOQUE A)\nEm  C7M\nG6  D9(11)/F#  Em\nC7M\nG6  D9(11)/F#\n\nBLOQUE B)\nEm\nC7M\nG6\nD9(11)/F#\nEm\nC7M\nG6\nD9(11)/F#\n\nEstribillo\nEm  C7M\nG6  D6(9)/F#\nEm  C7M\nG6  D6(9)/F#\n\nSOLO GUITARRA\nEm  C7M  G6  D6(9)/F#\nEm  C7M  G6  D9(11)/F#\n\nBLOQUE A)\nEm  C7M\nG6  D9(11)/F#  Em\nC7M\nG6  D9(11)/F#\n\nBLOQUE B)\nEm\nC7M\nG6\nD9(11)/F#\nEm\nC7M\nG6\nD9(11)/F#\n\nEstribillo\nEm  C7M\nG6  D6(9)/F#\nEm  C7M\nG6  D6(9)/F#\n\n[Interludio] Em  C7M  G6  D6(9)/F#\nEm  C7M  G6  D6(9)/F#", "notes": ""}, {"id": "n06", "acts": ["a2"], "t": "Back to Black", "a": "Amy Winehouse", "root": 2, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n07", "acts": ["a2"], "t": "Hey Jude", "a": "The Beatles", "root": 5, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n08", "acts": ["a2"], "t": "Should I Stay or Should I Go", "a": "The Clash", "root": 2, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n09", "acts": ["a2"], "t": "Valerie", "a": "Amy Winehouse", "root": 3, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n10", "acts": [], "t": "Johnny B. Goode", "a": "Chuck Berry", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nC5\nF5\nC5\nG5\nC5\nC5\nF5\nC5\nG5\nC5\n\n[Segunda Parte]\nC5\nF5\nC5\nG5\nC5\nC5\nF5\nC5\nG5\nC5\n\n[Solo]\n\n[Terceira Parte]\nC5\nF5\nC5\nG5\nC5\n\n[Final]", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n11", "acts": [], "t": "Take the A Train", "a": "Duke Ellington", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n12", "acts": [], "t": "Gimme Three Steps", "a": "Lynyrd Skynyrd", "root": 2, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nD  D\nA  A\nD  D\nE  A\nD  D\nG  E\nD  D\nA  D\nD  D\nA  A\nD  D\nE  A\nD  D\nG  E\nD  D\nA  D\nD  D\nA  A\nD  D\nA  D\n\n(Guitar solo)\nD  D\nA  A\nD  D\nE  A", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n13", "acts": [], "t": "At Last", "a": "Etta James", "root": 9, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nEstrofa:        A    /    F#    /    B    /    E7\nF# B7  /  E  Fm  /  F#  B  /  E7\n\nFINAL:        C#        /    F#        /    B      /    E7", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n14", "acts": [], "t": "Help!", "a": "The Beatles", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nAm\nF\nD\nG\nG  Bm\nEm  C  F  G\nG  Bm\nEm  C  F  G\nAm\nF\nD\nG", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n15", "acts": [], "t": "A Hard Day's Night", "a": "The Beatles", "root": 7, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nBm  Em  Bm\nG  Em  C  D\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nC  D\nG  C9 G\nBm  Em  Bm\nG  Em  C  D\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nC9  G", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n16", "acts": [], "t": "Drive My Car", "a": "The Beatles", "root": 2, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\n[Intro]: D7\n\n[Primera Parte]:\nD7  G7\nD7  G7\nD7  G7\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\n\n[Segunda Parte]:\nD7  G7\nD7  G7\nD7  G7\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\nA\n\n[Solo]: D7  G7  D7  G7  D7  G7  A7(5+)\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\n\n[Tercera Parte]:\nD7  G7\nD7  G7\nD7  G7\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\nA  D  G\nA  D  G\nA  D  G\nA  D  G", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n17", "acts": [], "t": "Livin' on a Prayer", "a": "Bon Jovi", "root": 4, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n18", "acts": [], "t": "Have You Ever Seen the Rain", "a": "Creedence Clearwater Revival", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono DO. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n19", "acts": [], "t": "Stand by Me", "a": "Ben E. King", "root": 9, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n20", "acts": [], "t": "I Will Survive", "a": "Gloria Gaynor", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n21", "acts": [], "t": "The River", "a": "Bruce Springsteen", "root": 4, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono MI (mayor o menor: confirmar). BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n22", "acts": [], "t": "Love of My Life", "a": "Queen", "root": 5, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n23", "acts": [], "t": "Bring It On Home", "a": "Sam Cooke", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono DO. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}]}</script>
+<script data-k>{
+const RAW='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+{const ui=document.getElementById('ui');if(ui)ui.outerHTML=`<header class="top"><div class="wrap">
+  <h1>Bajo <span class="tape">&amp; banda</span></h1>
+  <nav><a href="#repertorio">Repertorio</a><a href="#mastil">Mástil</a><a href="#afinar">Afinar</a></nav>
 </div></header>
 
-<main data-k>
-<section class="band" style="padding-top:0"><div class="wrap grid">
-  <div class="card" id="repertorio">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Repertorio</h2><button class="pri" id="add">+ Canción</button></div>
-    <div class="row" id="acts" style="margin-top:12px"></div>
-    <div class="row" style="margin-top:12px">
-      <input id="q" placeholder="Buscar título o artista" style="flex:1 1 180px" aria-label="Buscar">
-      <select id="fs" style="flex:0 1 150px" aria-label="Filtrar estado"><option value="">Todas</option><option value="lista">Lista</option><option value="ensayando">Ensayando</option><option value="nueva">Nueva</option></select>
-    </div>
-    <ol class="songs" id="songs"></ol>
-    <div id="detail"></div>
-    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="muted" id="sample"></span><span class="save" id="save">Los cambios se guardan en este móvil</span></div>
+<main>
+<section class="band" id="repertorio"><div class="wrap">
+  <div class="chips" id="acts" role="group" aria-label="Actuaciones"></div>
+  <div class="manage" id="manage"></div>
+  <div id="actform" class="row" hidden style="margin-top:8px"><input id="actname" placeholder="Nombre, p. ej. Actuación junio 2027" style="flex:1 1 200px" aria-label="Nombre de la actuación"><button class="pri" id="actok">Crear</button><button id="actcancel">Cancelar</button></div>
+  <div class="listhead"><h2 id="vtitle">Repertorio</h2><button class="pri" id="add">+ Canción</button></div>
+  <div class="row" style="margin-bottom:12px">
+    <input id="q" placeholder="Buscar título o artista" style="flex:1 1 180px" aria-label="Buscar">
+    <select id="fs" style="flex:0 1 150px" aria-label="Filtrar estado"><option value="">Todas</option><option value="lista">Lista</option><option value="ensayando">Ensayando</option><option value="nueva">Nueva</option></select>
   </div>
-
-  <div class="card metro" id="metronomo">
-    <h2 style="margin:0">Metrónomo</h2>
-    <div class="muted" id="mfor">Libre</div>
-    <div class="bpm"><button id="minus" aria-label="Bajar BPM">−</button><div class="big" id="bpmv">100</div><button id="plus" aria-label="Subir BPM">+</button></div>
-    <input type="range" id="bpmr" min="30" max="260" value="100" aria-label="BPM">
-    <div class="beats" id="beats"></div>
-    <div class="f2">
-      <label>Compás<select id="sig"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label>
-      <label>Subdivisión<select id="sub"><option value="1">Negras</option><option value="2">Corcheas</option><option value="3">Tresillos</option><option value="4">Semicorcheas</option></select></label>
-    </div>
-    <div class="row"><button class="pri" id="play" style="flex:1">▶ Empezar</button><button id="tap" style="flex:1">Tap tempo</button></div>
-    <label>Volumen<input type="range" id="vol" min="0" max="100" value="80"></label>
-  </div>
+  <ol class="songs" id="songs"></ol>
+  <div class="row" style="justify-content:space-between"><span class="muted" id="sample"></span><span class="save" id="save">Los cambios se guardan en este móvil</span></div>
 </div></section>
 
 <section class="band neck-band" id="mastil"><div class="wrap">
-  <div class="row" style="justify-content:space-between;align-items:end"><h2 style="margin:0">Mástil</h2><span id="neckfor" style="font-size:14px;color:#d8ccb9"></span></div>
+  <div class="row" style="justify-content:space-between;align-items:end"><h2>Mástil</h2><span id="neckfor" style="font-size:14px;color:#d8ccb9"></span></div>
   <div class="f2" style="margin-top:12px">
     <label>Tónica<select id="root"></select></label>
     <label>Escala<select id="scale"></select></label>
@@ -149,12 +157,33 @@ textarea.mono{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:18
   <div class="scroll"><div class="neck" id="neck"></div></div>
   <div class="legend"><span class="r">Tónica</span><span>Nota de la escala</span><em style="font-style:normal">Toca una nota para oírla</em></div>
   <h2 id="afinar" style="margin-top:28px">Afinar de oído</h2>
-  <div class="row" id="tune"></div>
+  <div class="row" id="tune" style="margin-top:10px"></div>
 </div></section>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" data-k><form class="card" id="form">
-  <h2 id="mt" style="margin:0">Canción</h2>
+<button class="fab" id="fab" aria-controls="metronomo" aria-expanded="false">♩ Metrónomo</button>
+
+<div class="sheet" id="metronomo" role="dialog" aria-label="Metrónomo" hidden><div class="in">
+  <div class="row" style="justify-content:space-between"><h2>Metrónomo</h2><button id="mclose" aria-label="Cerrar metrónomo">Cerrar ✕</button></div>
+  <div class="muted" id="mfor">Libre</div>
+  <div class="bpm"><button id="minus" aria-label="Bajar BPM">−</button><div class="big" id="bpmv">100</div><button id="plus" aria-label="Subir BPM">+</button></div>
+  <input type="range" id="bpmr" min="30" max="260" value="100" aria-label="BPM">
+  <div class="beats" id="beats"></div>
+  <div class="f2">
+    <label>Compás<select id="sig"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label>
+    <label>Subdivisión<select id="sub"><option value="1">Negras</option><option value="2">Corcheas</option><option value="3">Tresillos</option><option value="4">Semicorcheas</option></select></label>
+  </div>
+  <div class="row"><button class="pri" id="play" style="flex:1;min-height:54px;font-size:18px">▶ Empezar</button><button id="tap" style="flex:1;min-height:54px">Tap tempo</button></div>
+  <label>Volumen<input type="range" id="vol" min="0" max="100" value="80"></label>
+</div></div>
+
+<div class="page" id="songpage" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <div class="pbar"><button id="pback">← Volver</button><h2 id="ptitle"></h2></div>
+  <div class="band"><div class="wrap" id="pbody"></div></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><form class="card" id="form">
+  <h2 id="mt">Canción</h2>
   <label>Título<input name="t" required></label>
   <label>Artista<input name="a"></label>
   <div class="f2">
@@ -165,18 +194,14 @@ textarea.mono{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:18
     <label>Estado<select name="status"><option value="nueva">Nueva</option><option value="ensayando">Ensayando</option><option value="lista">Lista</option></select></label>
   </div>
   <fieldset style="border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:0"><legend style="font-weight:600;font-size:14px">Actuaciones</legend><div class="row" id="facts"></div></fieldset>
-  <label>Estructura<textarea name="est" placeholder="Intro · Estrofa · Estribillo · Puente…"></textarea></label>
-  <div class="row" style="justify-content:space-between"><span style="font-weight:600;font-size:14px">Tablatura y letra</span><label class="filebtn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer">Cargar archivo .txt<input type="file" id="tabfile" accept=".txt,text/plain" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
-  <label><span class="muted" style="font-weight:400">O pega el texto aquí. También puedes arrastrar el .txt encima.</span><textarea name="tab" class="mono" placeholder="Pega aquí la tablatura y la letra que os dé el profe o tu propia transcripción.&#10;G|-----------------|&#10;D|-----------------|&#10;A|-----------------|&#10;E|-----------------|"></textarea></label>
+  <label>Acordes y estructura<textarea name="est" class="mono" placeholder="Intro · Estrofa · Estribillo…&#10;Am // Dm // G // C"></textarea></label>
+  <div class="row" style="justify-content:space-between"><span style="font-weight:600;font-size:14px">Tablatura y letra</span><label style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer">Cargar archivo .txt<input type="file" id="tabfile" accept=".txt,text/plain" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+  <label><span class="muted" style="font-weight:400">O pega el texto aquí. También puedes arrastrar el .txt encima.</span><textarea name="tab" class="mono" placeholder="Pega aquí la tablatura que os dé el profe o tu propia transcripción."></textarea></label>
   <label>Notas para el bajo<textarea name="notes" placeholder="Riff, digitación, cambios, quién entra…"></textarea></label>
   <div class="row" style="justify-content:space-between"><button type="button" id="del">Borrar</button><div class="row"><button type="button" id="cancel">Cancelar</button><button class="pri">Guardar</button></div></div>
 </form></div>
-
-<div class="full" id="full" role="dialog" aria-modal="true" aria-labelledby="ftitle" data-k><div class="fbar"><h2 id="ftitle"></h2><button id="fsm" aria-label="Letra más pequeña">A−</button><button id="fbg" aria-label="Letra más grande">A+</button><button id="fauto" aria-pressed="false">▼ Auto-scroll</button><button id="fslow" aria-label="Más lento">−</button><span id="fspd" class="muted" style="min-width:2ch;text-align:center">2</span><button id="ffast" aria-label="Más rápido">+</button><button class="pri" id="fclose">Cerrar ✕</button></div><pre id="fpre"></pre></div>
-<script type="application/json" id="data" data-k>{"sample": false, "acts": [{"id": "a1", "n": "Actuación diciembre 2026"}, {"id": "a2", "n": "Set list (escuela)"}], "songs": [{"id": "s1", "acts": ["a1"], "t": "Eye of the Tiger", "a": "Survivor", "root": 0, "mode": "menor", "bpm": 109, "sig": "4/4", "status": "ensayando", "est": "PIZARRA DEL PROFE (4/4)\nFm · Gm · Ab · Cm\n\nFm  |  Eb   Bb\nFm  |  Cm   Bb\nFm  |  Eb   Bb\n\nIntro (golpes con toda la banda) · Estrofa · Pre · Estribillo · Estrofa · Estribillo · Puente · Final", "tab": "", "notes": "1º del ensayo. El ritmo de la intro está escrito en la pizarra (foto del 26/11). Golpes de la intro muy juntos con la batería; en la estrofa, corcheas constantes. Tono y BPM aproximados: confirmar con el profe."}, {"id": "s2", "acts": ["a1"], "t": "De Do Do Do, De Da Da Da", "a": "The Police · Popurrí 1/3", "root": 9, "mode": "menor", "bpm": 146, "sig": "4/4", "status": "ensayando", "est": "Popurrí The Police: 1º de 3, enlaza con Roxanne", "tab": "", "notes": "Tono y BPM aproximados: confirmar. Apuntar aquí cómo se pasa a Roxanne."}, {"id": "s3", "acts": ["a1"], "t": "Roxanne", "a": "The Police · Popurrí 2/3", "root": 7, "mode": "menor", "bpm": 134, "sig": "4/4", "status": "ensayando", "est": "Popurrí The Police: 2º de 3, enlaza con Walking on the Moon", "tab": "", "notes": "Aire reggae en las estrofas, el estribillo empuja más. Tono y BPM aproximados: confirmar."}, {"id": "s4", "acts": ["a1"], "t": "Walking on the Moon", "a": "The Police · Popurrí 3/3", "root": 2, "mode": "menor", "bpm": 147, "sig": "4/4", "status": "ensayando", "est": "Popurrí The Police: 3º de 3, cierra el popurrí", "tab": "", "notes": "Riff con mucho espacio: los silencios cuentan tanto como las notas; se siente a medio tiempo. Tono y BPM aproximados: confirmar."}, {"id": "s5", "acts": ["a1"], "t": "Crazy Little Thing Called Love", "a": "Queen", "root": 2, "mode": "mayor", "bpm": 154, "sig": "4/4", "status": "ensayando", "est": "Por anotar", "tab": "", "notes": "Aire rockabilly. Confirmar que es esta la de Queen, y el tono y BPM."}, {"id": "n00", "acts": ["a2"], "t": "Flowers", "a": "Miley Cyrus", "root": 9, "mode": "menor", "bpm": 120, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nINTRO: GUITARRA Am\n\nBLOQUE A) BAJO + GUITARRA + VOZ\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //    E7        //    E7\n\nBLOQUE B) BAJO + GUITARRA + VOZ + BATERÍA\n\n            (Entramos en el 2)\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C    //  F    //  E7\n\nBLOQUE C) BAJO + GUITARRA + VOZ + BATERÍA\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\n\nBLOQUE A) BAJO + GUITARRA + VOZ + BATERIA\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //     G        //    C\nAm    //    Dm        //    E7        //    E7\n\nBLOQUE B) BAJO + GUITARRA + VOZ + BATERÍA\n\n            (Entramos en el 2)\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C    //  F    //  E7\n\nBLOQUE C) BAJO + GUITARRA + VOZ + BATERÍA\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C\nAm    //    Dm    //     G    //    C", "notes": ""}, {"id": "n01", "acts": ["a2"], "t": "One", "a": "U2", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nAm  D2\nF7M  G\nAm  D2\nF7M  G\nC  Am\nF7M  C\nAm\nF7M  C\n\n[Riff]  Am  D2  F7M  G\nAm  D2\nF7M  G\nAm  D2\nF7M  G\nC  Am\nF7M  C\nAm\nF7M  C\nAm  F7M  G\nAm  D2\nF7M  G\nAm  D2\nF7M  G\nC  Am\nF7M  C\nAm\nF7M  C\nC  Am\nC  Am\nC  G\nG  F7M\nF7M  C\nC  Am\nF7M  C\nAm\nF7M  C\nC  Am\nF7M  C\n( C Am  F7M C )\n( C Am  F7M  C )", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100)."}, {"id": "n02", "acts": ["a2"], "t": "Sunny", "a": "Boney M.", "root": 9, "mode": "menor", "bpm": 120, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nINTRO:    UNA VUELTA INSTRUMENTAL\n\nBLOQUE 1) Inicio Am – FIN E7\n\nBLOQUE 2) Inicio Am – FIN F7\n\nBLOQUE 3) Inicio Bbm7 – FIN F#\n\nBLOQUE 4) Inicio B7 – FIN G7\n\nBLOQUE 5) Inicio C7 - (OJO HACEMOS BREAK G7) – FIN DEL TEMA:   C7 + FM + G7", "notes": "Cambia de tono en cada bloque (sube medio tono)."}, {"id": "n03", "acts": ["a2"], "t": "Unchain My Heart", "a": "Joe Cocker (versión)", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nINTRO:   PIANO + GUITARRA + VOZ\nAm7    //    Dm7    //     Am7    //     FMa7    //    E7\n\nBLOQUE A)   +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nBLOQUE A)       +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nBLOQUE B)     +  VOZ\n    Dm7    //        //    Am7    //\n    Dm7    //        //    E7    //\n\nBLOQUE A)     +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\n  BLOQUE A)     SOLO GUITARRA + SAXO\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nBLOQUE B)     +  VOZ\n    Dm7    //        //    Am7    //\n    Dm7    //        //    E7    //\n\nBLOQUE A)     +  VOZ\n    Am7    //    Am7    //    Am7    //    Am7\n    Dm7    //        //    Am7    //\n    Dm7    //    Am7    //    Dm7    //    Am7\n    FMa7    //    E7    //    Am7    //\n\nFINAL EN Am (4 compases)", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100)."}, {"id": "n04", "acts": ["a2"], "t": "I Love Rock 'n' Roll", "a": "Joan Jett", "root": 4, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nInicio / Estribillo\n   (riff de bajo: ver la hoja del profe)\n\nEstrofa\nMI        // MI        // MI        // B\nA     B   //  E // A            // A        // A        // A        // B\n\nInicio / Estribillo\n   (riff de bajo: ver la hoja del profe)\n\nEstrofa\nMI        // MI        // MI        // B\nA     B   //  E // A            // A        // A        // A        // B", "notes": "En la hoja: MI. BPM por confirmar (puesto 100)."}, {"id": "n05", "acts": ["a2"], "t": "Zombie", "a": "The Cranberries", "root": 4, "mode": "menor", "bpm": 83, "sig": "4/4", "status": "lista", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nBLOQUE A)\nEm  C7M\nG6  D9(11)/F#  Em\nC7M\nG6  D9(11)/F#\n\nBLOQUE B)\nEm\nC7M\nG6\nD9(11)/F#\nEm\nC7M\nG6\nD9(11)/F#\n\nEstribillo\nEm  C7M\nG6  D6(9)/F#\nEm  C7M\nG6  D6(9)/F#\n\nSOLO GUITARRA\nEm  C7M  G6  D6(9)/F#\nEm  C7M  G6  D9(11)/F#\n\nBLOQUE A)\nEm  C7M\nG6  D9(11)/F#  Em\nC7M\nG6  D9(11)/F#\n\nBLOQUE B)\nEm\nC7M\nG6\nD9(11)/F#\nEm\nC7M\nG6\nD9(11)/F#\n\nEstribillo\nEm  C7M\nG6  D6(9)/F#\nEm  C7M\nG6  D6(9)/F#\n\n[Interludio] Em  C7M  G6  D6(9)/F#\nEm  C7M  G6  D6(9)/F#", "notes": ""}, {"id": "n06", "acts": ["a2"], "t": "Back to Black", "a": "Amy Winehouse", "root": 2, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n07", "acts": ["a2"], "t": "Hey Jude", "a": "The Beatles", "root": 5, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n08", "acts": ["a2"], "t": "Should I Stay or Should I Go", "a": "The Clash", "root": 2, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n09", "acts": ["a2"], "t": "Valerie", "a": "Amy Winehouse", "root": 3, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "lista", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n10", "acts": [], "t": "Johnny B. Goode", "a": "Chuck Berry", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nC5\nF5\nC5\nG5\nC5\nC5\nF5\nC5\nG5\nC5\n\n[Segunda Parte]\nC5\nF5\nC5\nG5\nC5\nC5\nF5\nC5\nG5\nC5\n\n[Solo]\n\n[Terceira Parte]\nC5\nF5\nC5\nG5\nC5\n\n[Final]", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n11", "acts": [], "t": "Take the A Train", "a": "Duke Ellington", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n12", "acts": [], "t": "Gimme Three Steps", "a": "Lynyrd Skynyrd", "root": 2, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nD  D\nA  A\nD  D\nE  A\nD  D\nG  E\nD  D\nA  D\nD  D\nA  A\nD  D\nE  A\nD  D\nG  E\nD  D\nA  D\nD  D\nA  A\nD  D\nA  D\n\n(Guitar solo)\nD  D\nA  A\nD  D\nE  A", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n13", "acts": [], "t": "At Last", "a": "Etta James", "root": 9, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nEstrofa:        A    /    F#    /    B    /    E7\nF# B7  /  E  Fm  /  F#  B  /  E7\n\nFINAL:        C#        /    F#        /    B      /    E7", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n14", "acts": [], "t": "Help!", "a": "The Beatles", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nAm\nF\nD\nG\nG  Bm\nEm  C  F  G\nG  Bm\nEm  C  F  G\nAm\nF\nD\nG", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n15", "acts": [], "t": "A Hard Day's Night", "a": "The Beatles", "root": 7, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nBm  Em  Bm\nG  Em  C  D\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nC  D\nG  C9 G\nBm  Em  Bm\nG  Em  C  D\nG  C9  G  F\nG\nC9  G  F\nG\nC  D\nG  C9 G\nC9  G", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n16", "acts": [], "t": "Drive My Car", "a": "The Beatles", "root": 2, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "Esquema de acordes y estructura (sin letra), de la hoja de clase\n\n[Intro]: D7\n\n[Primera Parte]:\nD7  G7\nD7  G7\nD7  G7\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\n\n[Segunda Parte]:\nD7  G7\nD7  G7\nD7  G7\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\nA\n\n[Solo]: D7  G7  D7  G7  D7  G7  A7(5+)\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\n\n[Tercera Parte]:\nD7  G7\nD7  G7\nD7  G7\n\n[Estribillo]:\nBm  G7\nBm  G7\nBm  E\nA  D  G  A\nA  D  G\nA  D  G\nA  D  G\nA  D  G", "notes": "BPM por confirmar (puesto 100)."}, {"id": "n17", "acts": [], "t": "Livin' on a Prayer", "a": "Bon Jovi", "root": 4, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n18", "acts": [], "t": "Have You Ever Seen the Rain", "a": "Creedence Clearwater Revival", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono DO. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n19", "acts": [], "t": "Stand by Me", "a": "Ben E. King", "root": 9, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n20", "acts": [], "t": "I Will Survive", "a": "Gloria Gaynor", "root": 9, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono LA. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n21", "acts": [], "t": "The River", "a": "Bruce Springsteen", "root": 4, "mode": "menor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono MI (mayor o menor: confirmar). BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n22", "acts": [], "t": "Love of My Life", "a": "Queen", "root": 5, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "Tono aproximado: confirmar. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}, {"id": "n23", "acts": [], "t": "Bring It On Home", "a": "Sam Cooke", "root": 0, "mode": "mayor", "bpm": 100, "sig": "4/4", "status": "nueva", "est": "", "tab": "", "notes": "En la hoja: tono DO. BPM por confirmar (puesto 100). Sin esquema de acordes todavía."}]}</script>
-
-<script data-k>{
-const RAW='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+<div class="full" id="full" role="dialog" aria-modal="true" aria-labelledby="ftitle"><div class="fbar"><h2 id="ftitle"></h2><button id="fsm" aria-label="Letra más pequeña">A−</button><button id="fbg" aria-label="Letra más grande">A+</button><button id="fauto" aria-pressed="false">▼ Auto-scroll</button><button id="fslow" aria-label="Más lento">−</button><span id="fspd" class="muted" style="min-width:2ch;text-align:center">2</span><button id="ffast" aria-label="Más rápido">+</button><button class="pri" id="fclose">Cerrar ✕</button></div><pre id="fpre"></pre></div>
+`;}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const EN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -186,14 +211,14 @@ const DEG=['1','b2','2','b3','3','4','b5','5','b6','6','b7','7'];
 let st;try{st=JSON.parse($('#data').textContent)}catch(e){st={songs:[]}}
 let cur=st.songs[0]?.id||null,editing=null,art=null;
 try{const l=JSON.parse(localStorage.getItem('bajo-banda')||'null');if(l&&l.songs){const ids=new Set(l.songs.map(x=>x.id)),gone=new Set(l.gone||[]);for(const x of st.songs)if(!ids.has(x.id)&&!gone.has(x.id))l.songs.push(x);l.acts=l.acts||[];const aids=new Set(l.acts.map(a=>a.id)),ag=new Set(l.goneActs||[]);for(const a of st.acts||[])if(!aids.has(a.id)&&!ag.has(a.id))l.acts.push(a);st=l;cur=st.songs[0]?.id||null}}catch(e){}
+
 if(!st.acts){st.acts=[{id:'a1',n:'Actuación diciembre 2026'}];for(const s of st.songs)s.acts=['a1']}
 let view='a1',actMode='new';try{const v=localStorage.getItem('bajo-view');if(v)view=v}catch(e){}
 if(view!=='all'&&!st.acts.some(a=>a.id===view))view=st.acts[0]?.id||'all';
 const inAct=(s,v)=>v==='all'||(s.acts||[]).includes(v);
-function renderActs(){const a=st.acts.find(x=>x.id===view);
-  $('#acts').innerHTML=st.acts.map(x=>`<button data-view="${esc(x.id)}" aria-pressed="${x.id===view}">${esc(x.n)}<span class="cnt">${st.songs.filter(s=>inAct(s,x.id)).length}</span></button>`).join('')+`<button data-view="all" aria-pressed="${view==='all'}">Repertorio completo<span class="cnt">${st.songs.length}</span></button><button data-actadd>+ Actuación</button>`+(a?`<button data-actren>Renombrar</button><button data-actdel>Borrar actuación</button>`:'')+`<div id="actform" class="row" hidden style="width:100%"><input id="actname" placeholder="Nombre, p. ej. Actuación junio 2027" style="flex:1 1 200px" aria-label="Nombre de la actuación"><button class="pri" id="actok">Crear</button></div>`}
 const nm=i=>($('#names').value==='en'?EN:LAT)[((i%12)+12)%12];
 const keyName=s=>nm(s.root)+(s.mode==='menor'?' menor':' mayor');
+const sheetText=s=>[s.est&&s.est.trim(),s.tab&&s.tab.trim()].filter(Boolean).join('\n\n────────────\n\n');
 
 /* ---------- guardar ---------- */
 let saveT;
@@ -203,48 +228,78 @@ async function doSave(){
   if(art){
     const doc=new DOMParser().parseFromString(RAW,'text/html');
     for(const p of [doc.head,doc.body])for(const c of [...p.children])if(!c.hasAttribute('data-k'))c.remove();
+    for(const c of doc.querySelectorAll('#oldui,script[type="text/plain"],style[media="not all"]'))c.remove();
     doc.getElementById('data').textContent=json;
     try{await art.publish('<!DOCTYPE html>\n'+doc.documentElement.outerHTML);$('#save').textContent='Guardado'}
     catch(e){$('#save').textContent=/not_(granted|writer)/.test(e?.message||e)?'Solo lectura':'No se pudo guardar'}
   }else{try{localStorage.setItem('bajo-banda',json);$('#save').textContent='Guardado en este dispositivo'}catch(e){$('#save').textContent='Sin guardar'}}
 }
-
 Promise.resolve(window.claude?.use?.('artifact')).then(a=>{art=a||null}).catch(()=>{});
 
-/* ---------- repertorio ---------- */
+/* ---------- actuaciones ---------- */
+function renderActs(){const a=st.acts.find(x=>x.id===view);
+  $('#acts').innerHTML=st.acts.map(x=>`<button data-view="${esc(x.id)}" aria-pressed="${x.id===view}">${esc(x.n)}<span class="cnt">${st.songs.filter(s=>inAct(s,x.id)).length}</span></button>`).join('')+`<button data-view="all" aria-pressed="${view==='all'}">Repertorio completo<span class="cnt">${st.songs.length}</span></button>`;
+  $('#manage').innerHTML=`<button data-actadd>+ Nueva actuación</button>`+(a?`<button data-actren>Renombrar</button><button data-actdel>Borrar actuación</button>`:'');
+  $('#vtitle').textContent=a?a.n:'Repertorio completo';
+}
+$('#acts').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;try{localStorage.setItem('bajo-view',view)}catch(x){}$('#actform').hidden=true;renderSongs()});
+$('#manage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inp=$('#actname');
+  if(b.hasAttribute('data-actadd')){actMode='new';inp.value='';$('#actok').textContent='Crear';$('#actform').hidden=false;inp.focus()}
+  if(b.hasAttribute('data-actren')){actMode='ren';inp.value=st.acts.find(x=>x.id===view)?.n||'';$('#actok').textContent='Guardar nombre';$('#actform').hidden=false;inp.focus()}
+  if(b.hasAttribute('data-actdel')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Pulsa otra vez (las canciones siguen en el repertorio)';return}
+    st.goneActs=[...(st.goneActs||[]),view];st.acts=st.acts.filter(x=>x.id!==view);for(const s of st.songs)s.acts=(s.acts||[]).filter(x=>x!==view);view='all';save();renderSongs()}});
+function actOk(){const n=$('#actname').value.trim();if(!n){$('#actname').focus();return}
+  if(actMode==='new'){const id='a'+Date.now().toString(36);st.acts.push({id,n});view=id;try{localStorage.setItem('bajo-view',view)}catch(x){}}else{const a=st.acts.find(x=>x.id===view);if(a)a.n=n}
+  $('#actform').hidden=true;save();renderSongs()}
+$('#actok').addEventListener('click',actOk);$('#actcancel').addEventListener('click',()=>{$('#actform').hidden=true});
+$('#actname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();actOk()}});
+
+/* ---------- lista ---------- */
 function renderSongs(){
   const q=$('#q').value.toLowerCase(),f=$('#fs').value;
   const inView=st.songs.filter(s=>inAct(s,view));
-  if(!inView.some(s=>s.id===cur))cur=inView[0]?.id||null;
   renderActs();
   const list=inView.filter(s=>(!f||s.status===f)&&(s.t+' '+s.a).toLowerCase().includes(q));
-  $('#songs').innerHTML=list.length?list.map(s=>`<li class="song" tabindex="0" data-id="${esc(s.id)}" aria-current="${s.id===cur}"><span class="n">${inView.indexOf(s)+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.a)} · ${esc(keyName(s))} · ${esc(s.bpm)} BPM · ${esc(s.sig)}</small></span><span class="tag ${esc(s.status)}">${esc(s.status[0].toUpperCase()+s.status.slice(1))}</span></li>`).join(''):(view==='all'||q||f?'<li class="muted">No hay canciones. Pulsa «+ Canción».</li>':'<li class="muted">Esta actuación aún no tiene canciones. Pulsa «+ Canción», o en «Repertorio completo» abre una canción, pulsa «Editar» y márcala.</li>');
-  const s=st.songs.find(x=>x.id===cur);
-  $('#detail').innerHTML=s?`<div class="detail"><h2 style="margin:0 0 6px">${esc(s.t)}</h2><div class="kv"><span>Tono <strong>${esc(keyName(s))}</strong></span><span>Tempo <strong>${esc(s.bpm)} BPM</strong></span><span>Compás <strong>${esc(s.sig)}</strong></span></div>${s.est?`<div class="muted" style="margin-top:10px">Estructura</div><pre>${esc(s.est)}</pre>`:''}<div class="row" style="justify-content:space-between"><span class="muted">Tablatura y letra</span>${s.tab?`<button class="pri" data-act="full">⛶ Pantalla completa</button>`:''}</div>${s.tab?`<pre class="tab">${esc(s.tab)}</pre>`:`<pre class="muted">Aún no hay tablatura. Pulsa «Editar» y pégala.</pre>`}${s.notes?`<div class="muted">Notas</div><pre>${esc(s.notes)}</pre>`:''}<div class="row links muted" style="gap:4px 16px">Buscar:${(()=>{const q=encodeURIComponent(s.t+' '+String(s.a||'').split('·')[0].trim());return `<a href="https://www.songsterr.com/?pattern=${q}" target="_blank" rel="noopener">Tablatura en Songsterr</a><a href="https://www.ultimate-guitar.com/search.php?search_type=title&amp;value=${q}" target="_blank" rel="noopener">Ultimate Guitar</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Escuchar en Spotify</a>`})()}</div><div class="row" style="margin-top:10px"><button class="pri" data-act="metro">Metrónomo a ${esc(s.bpm)}</button><button data-act="neck">Ver escala en el mástil</button><button data-act="up" aria-label="Subir en la lista">↑</button><button data-act="down" aria-label="Bajar en la lista">↓</button><button data-act="edit">Editar</button></div></div>`:'';
+  $('#songs').innerHTML=list.length?list.map(s=>`<li class="song" tabindex="0" role="button" data-id="${esc(s.id)}"><span class="n">${inView.indexOf(s)+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.a)} · ${esc(keyName(s))} · ${esc(s.bpm)} BPM</small></span><span class="tag ${esc(s.status)}">${esc(s.status[0].toUpperCase()+s.status.slice(1))}</span></li>`).join(''):(view==='all'||q||f?'<li class="muted">No hay canciones. Pulsa «+ Canción».</li>':'<li class="muted">Esta actuación aún no tiene canciones. Pulsa «+ Canción», o en «Repertorio completo» abre una canción, pulsa «Editar» y márcala.</li>');
   $('#sample').textContent=st.sample?'Canciones de ejemplo: edítalas o bórralas.':'';
+  if(!$('#songpage').hidden)renderPage();
 }
-$('#songs').addEventListener('click',e=>{const li=e.target.closest('.song');if(li){cur=li.dataset.id;renderSongs()}});
-$('#songs').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id){cur=e.target.dataset.id;renderSongs()}});
-$('#acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  const fm=$('#actform'),inp=$('#actname');
-  if(b.dataset.view){view=b.dataset.view;try{localStorage.setItem('bajo-view',view)}catch(x){}cur=null;renderSongs();return}
-  if(b.hasAttribute('data-actadd')){actMode='new';inp.value='';$('#actok').textContent='Crear';fm.hidden=false;inp.focus();return}
-  if(b.hasAttribute('data-actren')){actMode='ren';inp.value=st.acts.find(x=>x.id===view)?.n||'';$('#actok').textContent='Guardar nombre';fm.hidden=false;inp.focus();return}
-  if(b.hasAttribute('data-actdel')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Las canciones siguen en el repertorio';return}
-    st.goneActs=[...(st.goneActs||[]),view];st.acts=st.acts.filter(x=>x.id!==view);for(const s of st.songs)s.acts=(s.acts||[]).filter(x=>x!==view);view='all';save();renderSongs();return}
-  if(b.id==='actok'){const n=inp.value.trim();if(!n){inp.focus();return}
-    if(actMode==='new'){const id='a'+Date.now().toString(36);st.acts.push({id,n});view=id;try{localStorage.setItem('bajo-view',view)}catch(x){}}else{const a=st.acts.find(x=>x.id===view);if(a)a.n=n}
-    save();renderSongs()}});
-$('#acts').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='actname'){e.preventDefault();$('#actok').click()}});
+let pushed=false;
+const openSong=id=>{cur=id;renderPage();$('#songpage').hidden=false;$('#songpage').scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#cancion'){location.hash='cancion';pushed=true}$('#pback').focus()};
+function closeSong(){$('#songpage').hidden=true;document.body.style.overflow='';if(pushed&&location.hash==='#cancion'){pushed=false;history.back()}}
+addEventListener('hashchange',()=>{if(location.hash!=='#cancion')pushed=false;if(location.hash!=='#cancion'&&!$('#songpage').hidden){$('#songpage').hidden=true;document.body.style.overflow=''}});
+$('#pback').addEventListener('click',closeSong);
+$('#songs').addEventListener('click',e=>{const li=e.target.closest('.song');if(li)openSong(li.dataset.id)});
+$('#songs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.id){e.preventDefault();openSong(e.target.dataset.id)}});
 $('#q').addEventListener('input',renderSongs);$('#fs').addEventListener('change',renderSongs);
-$('#detail').addEventListener('click',e=>{
+
+/* ---------- página de canción ---------- */
+function renderPage(){
+  const s=st.songs.find(x=>x.id===cur);if(!s){$('#songpage').hidden=true;return}
+  $('#ptitle').textContent=s.t;
+  const acts=st.acts.filter(a=>(s.acts||[]).includes(a.id)).map(a=>a.n);
+  const q=encodeURIComponent(s.t+' '+String(s.a||'').split('·')[0].trim());
+  const has=!!sheetText(s);
+  $('#pbody').innerHTML=`<div class="muted">${esc(s.a)}${acts.length?' · '+esc(acts.join(', ')):''}</div>
+  <div class="facts"><span>Tono <strong>${esc(keyName(s))}</strong></span><span><strong>${esc(s.bpm)}</strong> BPM</span><span>Compás <strong>${esc(s.sig)}</strong></span><span class="tag ${esc(s.status)}">${esc(s.status)}</span></div>
+  <div class="actions"><button class="pri wide" data-act="full" ${has?'':'disabled'}>⛶ ${has?'Ver acordes a pantalla completa':'Aún no hay acordes ni tablatura'}</button><button data-act="metro">♩ Metrónomo a ${esc(s.bpm)}</button><button data-act="neck">Escala en el mástil</button><button data-act="edit">✎ Editar</button><button data-act="move">Mover en la lista</button></div>
+  <div id="mover" class="row" hidden style="margin:-8px 0 16px"><button data-act="up">↑ Subir</button><button data-act="down">↓ Bajar</button><span class="muted">en «${esc(view==='all'?'Repertorio completo':(st.acts.find(a=>a.id===view)?.n||''))}»</span></div>
+  ${s.est?`<div class="box"><h3>Acordes y estructura</h3><pre>${esc(s.est)}</pre></div>`:''}
+  ${s.tab?`<div class="box"><h3>Tablatura y letra</h3><pre>${esc(s.tab)}</pre></div>`:''}
+  ${s.notes?`<div class="box"><h3>Notas</h3><p>${esc(s.notes)}</p></div>`:''}
+  <div class="box"><h3>Buscar</h3><div class="links"><a href="https://www.songsterr.com/?pattern=${q}" target="_blank" rel="noopener">Tablatura de bajo en Songsterr</a><a href="https://www.ultimate-guitar.com/search.php?search_type=title&amp;value=${q}" target="_blank" rel="noopener">Ultimate Guitar</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Escuchar en Spotify</a></div></div>`;
+}
+$('#pbody').addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.act,s=st.songs.find(x=>x.id===cur);if(!a||!s)return;
-  if(a==='metro'){setBpm(+s.bpm||100);$('#sig').value=s.sig;buildBeats();$('#mfor').textContent='Para: '+s.t;$('#metronomo').scrollIntoView({behavior:'smooth'})}
-  if(a==='neck'){$('#root').value=s.root;$('#scale').value=s.mode==='menor'?1:0;$('#neckfor').textContent='Para: '+s.t;renderNeck();$('#mastil').scrollIntoView({behavior:'smooth'})}
-  if(a==='edit')openForm(s);
   if(a==='full')openFull(s);
-  if(a==='up'||a==='down'){const v=st.songs.filter(x=>inAct(x,view)),o=v[v.indexOf(s)+(a==='up'?-1:1)];if(o){const p=st.songs.indexOf(s),q=st.songs.indexOf(o);st.songs[p]=o;st.songs[q]=s;save();renderSongs()}}
+  if(a==='metro'){setBpm(+s.bpm||100);$('#sig').value=s.sig;buildBeats();$('#mfor').textContent='Para: '+s.t;openMetro()}
+  if(a==='neck'){$('#root').value=s.root;$('#scale').value=s.mode==='menor'?1:0;$('#neckfor').textContent='Para: '+s.t;renderNeck();closeSong();setTimeout(()=>$('#mastil').scrollIntoView({behavior:'smooth'}),60)}
+  if(a==='edit')openForm(s);
+  if(a==='move')$('#mover').hidden=!$('#mover').hidden;
+  if(a==='up'||a==='down'){const v=st.songs.filter(x=>inAct(x,view)),o=v[v.indexOf(s)+(a==='up'?-1:1)];if(o){const p=st.songs.indexOf(s),q=st.songs.indexOf(o);st.songs[p]=o;st.songs[q]=s;save();renderSongs();$('#mover').hidden=false}}
 });
+
+/* ---------- formulario ---------- */
 const F=$('#form');
 $('#froot').innerHTML=EN.map((_,i)=>`<option value="${i}">${LAT[i]} (${EN[i]})</option>`).join('');
 function openForm(s){editing=s||null;F.reset();const v=s||{root:0,mode:'mayor',bpm:100,sig:'4/4',status:'nueva'};for(const k of ['t','a','root','mode','bpm','sig','status','est','tab','notes'])F.elements[k].value=v[k]??'';const sel=s?(s.acts||[]):(view==='all'?[]:[view]);$('#facts').innerHTML=st.acts.map(x=>`<label style="display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px"><input type="checkbox" name="acts" value="${esc(x.id)}" style="width:20px;min-height:20px" ${sel.includes(x.id)?'checked':''}>${esc(x.n)}</label>`).join('')||'<span class="muted">Aún no hay actuaciones</span>';$('#mt').textContent=s?'Editar canción':'Nueva canción';$('#del').style.visibility=s?'visible':'hidden';$('#del').textContent='Borrar';$('#modal').classList.add('show');F.elements.t.focus()}
@@ -252,27 +307,29 @@ const loadTxt=f=>{if(!f)return;const r=new FileReader();r.onload=()=>{F.elements
 $('#tabfile').addEventListener('change',e=>{loadTxt(e.target.files[0]);e.target.value=''});
 F.elements.tab.addEventListener('dragover',e=>e.preventDefault());
 F.elements.tab.addEventListener('drop',e=>{e.preventDefault();loadTxt(e.dataTransfer.files[0])});
-let fs=16,spd=2,auto=false,raf=0,acc=0;try{fs=+localStorage.getItem('bajo-fs')||16}catch(e){}
-const setFs=v=>{fs=Math.min(32,Math.max(10,v));$('#fpre').style.setProperty('--fs',fs+'px');try{localStorage.setItem('bajo-fs',fs)}catch(e){}};
+const closeForm=()=>$('#modal').classList.remove('show');
+$('#add').addEventListener('click',()=>openForm());$('#cancel').addEventListener('click',closeForm);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm()});
+F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));d.acts=[...F.querySelectorAll('[name=acts]:checked')].map(x=>x.value);d.root=+d.root;d.bpm=Math.min(260,Math.max(30,+d.bpm||100));
+  if(editing)Object.assign(editing,d);else{d.id='s'+Date.now().toString(36);st.songs.push(d);cur=d.id}
+  closeForm();save();renderSongs();if(!editing)openSong(d.id)});
+$('#del').addEventListener('click',()=>{const b=$('#del');if(b.textContent==='Borrar'){b.textContent='¿Seguro? Pulsa otra vez';return}
+  st.gone=[...(st.gone||[]),editing.id];st.songs=st.songs.filter(x=>x!==editing);closeForm();closeSong();save();renderSongs()});
+
+/* ---------- hoja a pantalla completa ---------- */
+let fs=18,spd=2,auto=false,raf=0,acc=0;try{fs=+localStorage.getItem('bajo-fs')||18}catch(e){}
+const setFs=v=>{fs=Math.min(34,Math.max(10,v));$('#fpre').style.setProperty('--fs',fs+'px');try{localStorage.setItem('bajo-fs',fs)}catch(e){}};
 const step=()=>{acc+=spd*0.35;if(acc>=1){$('#fpre').scrollTop+=Math.floor(acc);acc%=1}raf=requestAnimationFrame(step)};
 const setAuto=v=>{auto=v;$('#fauto').setAttribute('aria-pressed',v);cancelAnimationFrame(raf);if(v)raf=requestAnimationFrame(step)};
-function openFull(s){$('#ftitle').textContent=s.t;$('#fpre').textContent=s.tab||'';$('#fpre').scrollTop=0;setFs(fs);$('#full').classList.add('show');document.body.style.overflow='hidden';try{$('#full').requestFullscreen?.().catch(()=>{})}catch(e){}$('#fclose').focus()}
-function closeFull(){setAuto(false);$('#full').classList.remove('show');document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function openFull(s){$('#ftitle').textContent=s.t+' · '+keyName(s)+' · '+s.bpm+' BPM';$('#fpre').textContent=sheetText(s);$('#fpre').scrollTop=0;setFs(fs);$('#full').classList.add('show');try{$('#full').requestFullscreen?.().catch(()=>{})}catch(e){}$('#fclose').focus()}
+function closeFull(){setAuto(false);$('#full').classList.remove('show');try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
 $('#fclose').addEventListener('click',closeFull);
 $('#fsm').addEventListener('click',()=>setFs(fs-2));$('#fbg').addEventListener('click',()=>setFs(fs+2));
 $('#fauto').addEventListener('click',()=>setAuto(!auto));
 $('#fslow').addEventListener('click',()=>{spd=Math.max(1,spd-1);$('#fspd').textContent=spd});$('#ffast').addEventListener('click',()=>{spd=Math.min(10,spd+1);$('#fspd').textContent=spd});
 $('#fpre').addEventListener('pointerdown',()=>{if(auto)setAuto(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#full').classList.contains('show'))closeFull()});
-const closeForm=()=>$('#modal').classList.remove('show');
-$('#add').addEventListener('click',()=>openForm());$('#cancel').addEventListener('click',closeForm);
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
-F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));d.acts=[...F.querySelectorAll('[name=acts]:checked')].map(x=>x.value);d.root=+d.root;d.bpm=Math.min(260,Math.max(30,+d.bpm||100));
-  if(editing)Object.assign(editing,d);else{d.id='s'+Date.now().toString(36);st.songs.push(d);cur=d.id}
-  closeForm();save();renderSongs()});
-$('#del').addEventListener('click',()=>{const b=$('#del');if(b.textContent==='Borrar'){b.textContent='¿Seguro? Pulsa otra vez';return}
-  st.gone=[...(st.gone||[]),editing.id];st.songs=st.songs.filter(x=>x!==editing);cur=st.songs[0]?.id||null;closeForm();save();renderSongs()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if($('#modal').classList.contains('show'))closeForm();else if($('#full').classList.contains('show'))closeFull();else if(!$('#metronomo').hidden)closeMetro();else if(!$('#songpage').hidden)closeSong()});
 
 /* ---------- audio ---------- */
 let ctx;const AC=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
@@ -281,7 +338,11 @@ const freq=m=>440*2**((m-69)/12);
 
 /* ---------- metrónomo ---------- */
 let bpm=100,playing=false,nextT=0,tick=0,timer=null,taps=[];
-function setBpm(v){bpm=Math.min(260,Math.max(30,Math.round(v)));$('#bpmv').textContent=bpm;$('#bpmr').value=bpm}
+function fabText(){$('#fab').textContent=playing?'■ '+bpm+' BPM':'♩ Metrónomo';$('#fab').classList.toggle('on',playing)}
+function openMetro(){$('#metronomo').hidden=false;$('#fab').hidden=true;$('#fab').setAttribute('aria-expanded','true');$('#play').focus()}
+function closeMetro(){$('#metronomo').hidden=true;$('#fab').hidden=false;$('#fab').setAttribute('aria-expanded','false');fabText()}
+$('#fab').addEventListener('click',openMetro);$('#mclose').addEventListener('click',closeMetro);
+function setBpm(v){bpm=Math.min(260,Math.max(30,Math.round(v)));$('#bpmv').textContent=bpm;$('#bpmr').value=bpm;fabText()}
 const beatsPer=()=>+$('#sig').value.split('/')[0];
 function buildBeats(){$('#beats').innerHTML=Array.from({length:beatsPer()},(_,i)=>`<i class="${i?'':'acc'}"></i>`).join('')}
 function click(t,lvl){const c=AC(),o=c.createOscillator(),g=c.createGain(),v=$('#vol').value/100;o.type='square';o.frequency.value=lvl===2?1700:lvl===1?1100:800;const a=(lvl?0.5:0.22)*v;g.gain.setValueAtTime(a,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.05)}
@@ -290,13 +351,13 @@ function sched(){const c=AC(),sub=+$('#sub').value,n=beatsPer()*sub;
     if(beat>=0){const b=beat,ms=(nextT-c.currentTime)*1000;setTimeout(()=>{const d=$('#beats').children;for(const x of d)x.classList.remove('on');d[b]?.classList.add('on')},Math.max(0,ms))}
     nextT+=60/bpm/sub;tick++}}
 function toggle(){const c=AC();c.resume();playing=!playing;$('#play').textContent=playing?'■ Parar':'▶ Empezar';
-  if(playing){tick=0;nextT=c.currentTime+.06;timer=setInterval(sched,25);sched()}else{clearInterval(timer);for(const x of $('#beats').children)x.classList.remove('on')}}
+  if(playing){tick=0;nextT=c.currentTime+.06;timer=setInterval(sched,25);sched()}else{clearInterval(timer);for(const x of $('#beats').children)x.classList.remove('on')}fabText()}
 $('#play').addEventListener('click',toggle);
 $('#minus').addEventListener('click',()=>setBpm(bpm-1));$('#plus').addEventListener('click',()=>setBpm(bpm+1));
 $('#bpmr').addEventListener('input',e=>setBpm(+e.target.value));
 $('#sig').addEventListener('change',()=>{buildBeats();tick=0});$('#sub').addEventListener('change',()=>{tick=0});
 $('#tap').addEventListener('click',()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);taps=taps.slice(-5);if(taps.length>1)setBpm(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)));$('#mfor').textContent='Tap tempo'});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('#metronomo').hidden&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();toggle()}});
 
 /* ---------- mástil ---------- */
 $('#root').innerHTML=EN.map((_,i)=>`<option value="${i}">${LAT[i]} (${EN[i]})</option>`).join('');$('#root').value=4;

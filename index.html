@@ -21,7 +21,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
 h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:clamp(30px,5vw,40px)}h2{font-size:28px}h3{font-size:20px;margin:0 0 6px}
 .band{padding:clamp(16px,3vw,32px) max(4vw,14px)}
@@ -29,7 +29,8 @@ h1{font-size:clamp(30px,5vw,40px)}h2{font-size:28px}h3{font-size:20px;margin:0 0
 .top{background:var(--wood);color:var(--bone);padding:14px max(4vw,14px)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .top nav{display:flex;gap:6px;overflow-x:auto}
-.top nav a{flex:none;color:var(--bone);text-decoration:none;padding:8px 14px;border:1px solid #6a4a36;border-radius:99px;font-weight:600;font-size:15px}
+.top nav button{flex:none;color:var(--bone);background:#2a1a11;padding:0 14px;border:1px solid #6a4a36;border-radius:99px;font-size:15px}
+.top nav button.on{background:var(--red);border-color:var(--red);color:#fff}
 .tape{display:inline-block;background:var(--red);color:#fff;padding:2px 10px;transform:rotate(-1.5deg)}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
@@ -86,7 +87,7 @@ input[type=range]{accent-color:var(--red);padding:0;border:0;background:none}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 label{display:grid;gap:4px;font-weight:600;font-size:14px}
 /* mástil */
-.neck-band{background:var(--wood);color:var(--bone);margin-top:24px}
+.neck-band{background:var(--wood);color:var(--bone)}
 .neck-band h2{color:var(--bone)}
 .neck-band select,.neck-band button{background:#2a1a11;border-color:#5a3a28;color:var(--bone)}
 .scroll{overflow-x:auto;padding-bottom:6px}
@@ -127,25 +128,26 @@ textarea.mono{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:16
 const RAW='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 {const ui=document.getElementById('ui');if(ui)ui.outerHTML=`<header class="top"><div class="wrap">
   <h1>Bajo <span class="tape">&amp; banda</span></h1>
-  <nav><a href="#repertorio">Repertorio</a><a href="#mastil">Mástil</a><a href="#afinar">Afinar</a></nav>
+  <nav><button id="navrep">Repertorio</button><button id="navmetro" aria-controls="metronomo">♩ Metrónomo</button><button id="navneck">Mástil</button></nav>
 </div></header>
 
 <main>
 <section class="band" id="repertorio"><div class="wrap">
   <div class="chips" id="acts" role="group" aria-label="Actuaciones"></div>
-  <div class="manage" id="manage"></div>
-  <div id="actform" class="row" hidden style="margin-top:8px"><input id="actname" placeholder="Nombre, p. ej. Actuación junio 2027" style="flex:1 1 200px" aria-label="Nombre de la actuación"><button class="pri" id="actok">Crear</button><button id="actcancel">Cancelar</button></div>
-  <div class="listhead"><h2 id="vtitle">Repertorio</h2><button class="pri" id="add">+ Canción</button></div>
+  <div class="listhead"><h2 id="vtitle">Repertorio</h2><span class="muted" id="vcount"></span></div>
   <div class="row" style="margin-bottom:12px">
     <input id="q" placeholder="Buscar título o artista" style="flex:1 1 180px" aria-label="Buscar">
     <select id="fs" style="flex:0 1 150px" aria-label="Filtrar estado"><option value="">Todas</option><option value="lista">Lista</option><option value="ensayando">Ensayando</option><option value="nueva">Nueva</option></select>
   </div>
   <ol class="songs" id="songs"></ol>
-  <div class="row" style="justify-content:space-between"><span class="muted" id="sample"></span><span class="save" id="save">Los cambios se guardan en este móvil</span></div>
-</div></section>
+  </div></section>
 
-<section class="band neck-band" id="mastil"><div class="wrap">
-  <div class="row" style="justify-content:space-between;align-items:end"><h2>Mástil</h2><span id="neckfor" style="font-size:14px;color:#d8ccb9"></span></div>
+</main>
+
+<div class="page neck-band" id="neckpage" role="dialog" aria-modal="true" aria-labelledby="ntitle" hidden>
+  <div class="pbar"><button id="nback">← Volver</button><h2 id="ntitle">Mástil y afinador</h2></div>
+<div class="band"><div class="wrap">
+  <div id="neckfor" style="font-size:15px;color:#d8ccb9"></div>
   <div class="f2" style="margin-top:12px">
     <label>Tónica<select id="root"></select></label>
     <label>Escala<select id="scale"></select></label>
@@ -158,10 +160,8 @@ const RAW='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   <div class="legend"><span class="r">Tónica</span><span>Nota de la escala</span><em style="font-style:normal">Toca una nota para oírla</em></div>
   <h2 id="afinar" style="margin-top:28px">Afinar de oído</h2>
   <div class="row" id="tune" style="margin-top:10px"></div>
-</div></section>
-</main>
-
-<button class="fab" id="fab" aria-controls="metronomo" aria-expanded="false">♩ Metrónomo</button>
+</div></div>
+</div>
 
 <div class="sheet" id="metronomo" role="dialog" aria-label="Metrónomo" hidden><div class="in">
   <div class="row" style="justify-content:space-between"><h2>Metrónomo</h2><button id="mclose" aria-label="Cerrar metrónomo">Cerrar ✕</button></div>
@@ -182,24 +182,6 @@ const RAW='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
   <div class="band"><div class="wrap" id="pbody"></div></div>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><form class="card" id="form">
-  <h2 id="mt">Canción</h2>
-  <label>Título<input name="t" required></label>
-  <label>Artista<input name="a"></label>
-  <div class="f2">
-    <label>Tono<select name="root" id="froot"></select></label>
-    <label>Modo<select name="mode"><option value="mayor">Mayor</option><option value="menor">Menor</option></select></label>
-    <label>BPM<input name="bpm" type="number" min="30" max="260" inputmode="numeric"></label>
-    <label>Compás<select name="sig"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option><option>5/4</option><option>7/8</option></select></label>
-    <label>Estado<select name="status"><option value="nueva">Nueva</option><option value="ensayando">Ensayando</option><option value="lista">Lista</option></select></label>
-  </div>
-  <fieldset style="border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:0"><legend style="font-weight:600;font-size:14px">Actuaciones</legend><div class="row" id="facts"></div></fieldset>
-  <label>Acordes y estructura<textarea name="est" class="mono" placeholder="Intro · Estrofa · Estribillo…&#10;Am // Dm // G // C"></textarea></label>
-  <div class="row" style="justify-content:space-between"><span style="font-weight:600;font-size:14px">Tablatura y letra</span><label style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer">Cargar archivo .txt<input type="file" id="tabfile" accept=".txt,text/plain" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
-  <label><span class="muted" style="font-weight:400">O pega el texto aquí. También puedes arrastrar el .txt encima.</span><textarea name="tab" class="mono" placeholder="Pega aquí la tablatura que os dé el profe o tu propia transcripción."></textarea></label>
-  <label>Notas para el bajo<textarea name="notes" placeholder="Riff, digitación, cambios, quién entra…"></textarea></label>
-  <div class="row" style="justify-content:space-between"><button type="button" id="del">Borrar</button><div class="row"><button type="button" id="cancel">Cancelar</button><button class="pri">Guardar</button></div></div>
-</form></div>
 <div class="full" id="full" role="dialog" aria-modal="true" aria-labelledby="ftitle"><div class="fbar"><h2 id="ftitle"></h2><button id="fsm" aria-label="Letra más pequeña">A−</button><button id="fbg" aria-label="Letra más grande">A+</button><button id="fauto" aria-pressed="false">▼ Auto-scroll</button><button id="fslow" aria-label="Más lento">−</button><span id="fspd" class="muted" style="min-width:2ch;text-align:center">2</span><button id="ffast" aria-label="Más rápido">+</button><button class="pri" id="fclose">Cerrar ✕</button></div><pre id="fpre"></pre></div>
 `;}
 const $=s=>document.querySelector(s);
@@ -210,7 +192,6 @@ const SCALES=[['Mayor',[0,2,4,5,7,9,11]],['Menor natural',[0,2,3,5,7,8,10]],['Pe
 const DEG=['1','b2','2','b3','3','4','b5','5','b6','6','b7','7'];
 let st;try{st=JSON.parse($('#data').textContent)}catch(e){st={songs:[]}}
 let cur=st.songs[0]?.id||null,editing=null,art=null;
-try{const l=JSON.parse(localStorage.getItem('bajo-banda')||'null');if(l&&l.songs){const ids=new Set(l.songs.map(x=>x.id)),gone=new Set(l.gone||[]);for(const x of st.songs)if(!ids.has(x.id)&&!gone.has(x.id))l.songs.push(x);l.acts=l.acts||[];const aids=new Set(l.acts.map(a=>a.id)),ag=new Set(l.goneActs||[]);for(const a of st.acts||[])if(!aids.has(a.id)&&!ag.has(a.id))l.acts.push(a);st=l;cur=st.songs[0]?.id||null}}catch(e){}
 
 if(!st.acts){st.acts=[{id:'a1',n:'Actuación diciembre 2026'}];for(const s of st.songs)s.acts=['a1']}
 let view='a1',actMode='new';try{const v=localStorage.getItem('bajo-view');if(v)view=v}catch(e){}
@@ -239,20 +220,9 @@ Promise.resolve(window.claude?.use?.('artifact')).then(a=>{art=a||null}).catch((
 /* ---------- actuaciones ---------- */
 function renderActs(){const a=st.acts.find(x=>x.id===view);
   $('#acts').innerHTML=st.acts.map(x=>`<button data-view="${esc(x.id)}" aria-pressed="${x.id===view}">${esc(x.n)}<span class="cnt">${st.songs.filter(s=>inAct(s,x.id)).length}</span></button>`).join('')+`<button data-view="all" aria-pressed="${view==='all'}">Repertorio completo<span class="cnt">${st.songs.length}</span></button>`;
-  $('#manage').innerHTML=`<button data-actadd>+ Nueva actuación</button>`+(a?`<button data-actren>Renombrar</button><button data-actdel>Borrar actuación</button>`:'');
-  $('#vtitle').textContent=a?a.n:'Repertorio completo';
+  $('#vtitle').textContent=a?a.n:'Repertorio completo';$('#vcount').textContent=st.songs.filter(s=>inAct(s,view)).length+' temas';
 }
-$('#acts').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;try{localStorage.setItem('bajo-view',view)}catch(x){}$('#actform').hidden=true;renderSongs()});
-$('#manage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inp=$('#actname');
-  if(b.hasAttribute('data-actadd')){actMode='new';inp.value='';$('#actok').textContent='Crear';$('#actform').hidden=false;inp.focus()}
-  if(b.hasAttribute('data-actren')){actMode='ren';inp.value=st.acts.find(x=>x.id===view)?.n||'';$('#actok').textContent='Guardar nombre';$('#actform').hidden=false;inp.focus()}
-  if(b.hasAttribute('data-actdel')){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Pulsa otra vez (las canciones siguen en el repertorio)';return}
-    st.goneActs=[...(st.goneActs||[]),view];st.acts=st.acts.filter(x=>x.id!==view);for(const s of st.songs)s.acts=(s.acts||[]).filter(x=>x!==view);view='all';save();renderSongs()}});
-function actOk(){const n=$('#actname').value.trim();if(!n){$('#actname').focus();return}
-  if(actMode==='new'){const id='a'+Date.now().toString(36);st.acts.push({id,n});view=id;try{localStorage.setItem('bajo-view',view)}catch(x){}}else{const a=st.acts.find(x=>x.id===view);if(a)a.n=n}
-  $('#actform').hidden=true;save();renderSongs()}
-$('#actok').addEventListener('click',actOk);$('#actcancel').addEventListener('click',()=>{$('#actform').hidden=true});
-$('#actname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();actOk()}});
+$('#acts').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;try{localStorage.setItem('bajo-view',view)}catch(x){}renderSongs()});
 
 /* ---------- lista ---------- */
 function renderSongs(){
@@ -260,15 +230,19 @@ function renderSongs(){
   const inView=st.songs.filter(s=>inAct(s,view));
   renderActs();
   const list=inView.filter(s=>(!f||s.status===f)&&(s.t+' '+s.a).toLowerCase().includes(q));
-  $('#songs').innerHTML=list.length?list.map(s=>`<li class="song" tabindex="0" role="button" data-id="${esc(s.id)}"><span class="n">${inView.indexOf(s)+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.a)} · ${esc(keyName(s))} · ${esc(s.bpm)} BPM</small></span><span class="tag ${esc(s.status)}">${esc(s.status[0].toUpperCase()+s.status.slice(1))}</span></li>`).join(''):(view==='all'||q||f?'<li class="muted">No hay canciones. Pulsa «+ Canción».</li>':'<li class="muted">Esta actuación aún no tiene canciones. Pulsa «+ Canción», o en «Repertorio completo» abre una canción, pulsa «Editar» y márcala.</li>');
-  $('#sample').textContent=st.sample?'Canciones de ejemplo: edítalas o bórralas.':'';
+  $('#songs').innerHTML=list.length?list.map(s=>`<li class="song" tabindex="0" role="button" data-id="${esc(s.id)}"><span class="n">${inView.indexOf(s)+1}</span><span><b>${esc(s.t)}</b><small>${esc(s.a)} · ${esc(keyName(s))} · ${esc(s.bpm)} BPM</small></span><span class="tag ${esc(s.status)}">${esc(s.status[0].toUpperCase()+s.status.slice(1))}</span></li>`).join(''):'<li class="muted">No hay canciones que coincidan.</li>';
   if(!$('#songpage').hidden)renderPage();
 }
-let pushed=false;
-const openSong=id=>{cur=id;renderPage();$('#songpage').hidden=false;$('#songpage').scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#cancion'){location.hash='cancion';pushed=true}$('#pback').focus()};
-function closeSong(){$('#songpage').hidden=true;document.body.style.overflow='';if(pushed&&location.hash==='#cancion'){pushed=false;history.back()}}
-addEventListener('hashchange',()=>{if(location.hash!=='#cancion')pushed=false;if(location.hash!=='#cancion'&&!$('#songpage').hidden){$('#songpage').hidden=true;document.body.style.overflow=''}});
-$('#pback').addEventListener('click',closeSong);
+let pushed='';
+function openOv(id,h){closeMetro();for(const x of ['#songpage','#neckpage'])if(x!==id)$(x).hidden=true;$(id).hidden=false;$(id).scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#'+h){if(pushed){location.replace('#'+h)}else{location.hash=h}pushed=h}}
+function closeOv(id){$(id).hidden=true;document.body.style.overflow='';if(pushed&&location.hash==='#'+pushed){pushed='';history.back()}}
+const openSong=id=>{cur=id;renderPage();openOv('#songpage','cancion');$('#pback').focus()};
+const closeSong=()=>closeOv('#songpage');
+const openNeck=()=>{openOv('#neckpage','mastil');$('#nback').focus()};const closeNeck=()=>closeOv('#neckpage');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==pushed)pushed='';if(h!=='cancion')$('#songpage').hidden=true;if(h!=='mastil')$('#neckpage').hidden=true;if($('#songpage').hidden&&$('#neckpage').hidden)document.body.style.overflow=''});
+$('#pback').addEventListener('click',closeSong);$('#nback').addEventListener('click',closeNeck);
+$('#navrep').addEventListener('click',()=>{closeMetro();if(!$('#songpage').hidden)closeSong();if(!$('#neckpage').hidden)closeNeck();scrollTo({top:0,behavior:'smooth'})});
+$('#navneck').addEventListener('click',openNeck);$('#navmetro').addEventListener('click',()=>$('#metronomo').hidden?openMetro():closeMetro());
 $('#songs').addEventListener('click',e=>{const li=e.target.closest('.song');if(li)openSong(li.dataset.id)});
 $('#songs').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.id){e.preventDefault();openSong(e.target.dataset.id)}});
 $('#q').addEventListener('input',renderSongs);$('#fs').addEventListener('change',renderSongs);
@@ -282,8 +256,7 @@ function renderPage(){
   const has=!!sheetText(s);
   $('#pbody').innerHTML=`<div class="muted">${esc(s.a)}${acts.length?' · '+esc(acts.join(', ')):''}</div>
   <div class="facts"><span>Tono <strong>${esc(keyName(s))}</strong></span><span><strong>${esc(s.bpm)}</strong> BPM</span><span>Compás <strong>${esc(s.sig)}</strong></span><span class="tag ${esc(s.status)}">${esc(s.status)}</span></div>
-  <div class="actions"><button class="pri wide" data-act="full" ${has?'':'disabled'}>⛶ ${has?'Ver acordes a pantalla completa':'Aún no hay acordes ni tablatura'}</button><button data-act="metro">♩ Metrónomo a ${esc(s.bpm)}</button><button data-act="neck">Escala en el mástil</button><button data-act="edit">✎ Editar</button><button data-act="move">Mover en la lista</button></div>
-  <div id="mover" class="row" hidden style="margin:-8px 0 16px"><button data-act="up">↑ Subir</button><button data-act="down">↓ Bajar</button><span class="muted">en «${esc(view==='all'?'Repertorio completo':(st.acts.find(a=>a.id===view)?.n||''))}»</span></div>
+  <div class="actions"><button class="pri wide" data-act="full" ${has?'':'disabled'}>⛶ ${has?'Ver acordes a pantalla completa':'Aún no hay acordes ni tablatura'}</button><button data-act="metro">♩ Metrónomo a ${esc(s.bpm)}</button><button data-act="neck">Escala en el mástil</button></div>
   ${s.est?`<div class="box"><h3>Acordes y estructura</h3><pre>${esc(s.est)}</pre></div>`:''}
   ${s.tab?`<div class="box"><h3>Tablatura y letra</h3><pre>${esc(s.tab)}</pre></div>`:''}
   ${s.notes?`<div class="box"><h3>Notas</h3><p>${esc(s.notes)}</p></div>`:''}
@@ -293,28 +266,8 @@ $('#pbody').addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.act,s=st.songs.find(x=>x.id===cur);if(!a||!s)return;
   if(a==='full')openFull(s);
   if(a==='metro'){setBpm(+s.bpm||100);$('#sig').value=s.sig;buildBeats();$('#mfor').textContent='Para: '+s.t;openMetro()}
-  if(a==='neck'){$('#root').value=s.root;$('#scale').value=s.mode==='menor'?1:0;$('#neckfor').textContent='Para: '+s.t;renderNeck();closeSong();setTimeout(()=>$('#mastil').scrollIntoView({behavior:'smooth'}),60)}
-  if(a==='edit')openForm(s);
-  if(a==='move')$('#mover').hidden=!$('#mover').hidden;
-  if(a==='up'||a==='down'){const v=st.songs.filter(x=>inAct(x,view)),o=v[v.indexOf(s)+(a==='up'?-1:1)];if(o){const p=st.songs.indexOf(s),q=st.songs.indexOf(o);st.songs[p]=o;st.songs[q]=s;save();renderSongs();$('#mover').hidden=false}}
+  if(a==='neck'){$('#root').value=s.root;$('#scale').value=s.mode==='menor'?1:0;$('#neckfor').textContent='Para: '+s.t;renderNeck();openNeck()}
 });
-
-/* ---------- formulario ---------- */
-const F=$('#form');
-$('#froot').innerHTML=EN.map((_,i)=>`<option value="${i}">${LAT[i]} (${EN[i]})</option>`).join('');
-function openForm(s){editing=s||null;F.reset();const v=s||{root:0,mode:'mayor',bpm:100,sig:'4/4',status:'nueva'};for(const k of ['t','a','root','mode','bpm','sig','status','est','tab','notes'])F.elements[k].value=v[k]??'';const sel=s?(s.acts||[]):(view==='all'?[]:[view]);$('#facts').innerHTML=st.acts.map(x=>`<label style="display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px"><input type="checkbox" name="acts" value="${esc(x.id)}" style="width:20px;min-height:20px" ${sel.includes(x.id)?'checked':''}>${esc(x.n)}</label>`).join('')||'<span class="muted">Aún no hay actuaciones</span>';$('#mt').textContent=s?'Editar canción':'Nueva canción';$('#del').style.visibility=s?'visible':'hidden';$('#del').textContent='Borrar';$('#modal').classList.add('show');F.elements.t.focus()}
-const loadTxt=f=>{if(!f)return;const r=new FileReader();r.onload=()=>{F.elements.tab.value=String(r.result).replace(/\r\n/g,'\n');if(!F.elements.t.value)F.elements.t.value=f.name.replace(/\.txt$/i,'').replace(/_/g,' ')};r.readAsText(f)};
-$('#tabfile').addEventListener('change',e=>{loadTxt(e.target.files[0]);e.target.value=''});
-F.elements.tab.addEventListener('dragover',e=>e.preventDefault());
-F.elements.tab.addEventListener('drop',e=>{e.preventDefault();loadTxt(e.dataTransfer.files[0])});
-const closeForm=()=>$('#modal').classList.remove('show');
-$('#add').addEventListener('click',()=>openForm());$('#cancel').addEventListener('click',closeForm);
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm()});
-F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));d.acts=[...F.querySelectorAll('[name=acts]:checked')].map(x=>x.value);d.root=+d.root;d.bpm=Math.min(260,Math.max(30,+d.bpm||100));
-  if(editing)Object.assign(editing,d);else{d.id='s'+Date.now().toString(36);st.songs.push(d);cur=d.id}
-  closeForm();save();renderSongs();if(!editing)openSong(d.id)});
-$('#del').addEventListener('click',()=>{const b=$('#del');if(b.textContent==='Borrar'){b.textContent='¿Seguro? Pulsa otra vez';return}
-  st.gone=[...(st.gone||[]),editing.id];st.songs=st.songs.filter(x=>x!==editing);closeForm();closeSong();save();renderSongs()});
 
 /* ---------- hoja a pantalla completa ---------- */
 let fs=18,spd=2,auto=false,raf=0,acc=0;try{fs=+localStorage.getItem('bajo-fs')||18}catch(e){}
@@ -329,7 +282,7 @@ $('#fauto').addEventListener('click',()=>setAuto(!auto));
 $('#fslow').addEventListener('click',()=>{spd=Math.max(1,spd-1);$('#fspd').textContent=spd});$('#ffast').addEventListener('click',()=>{spd=Math.min(10,spd+1);$('#fspd').textContent=spd});
 $('#fpre').addEventListener('pointerdown',()=>{if(auto)setAuto(false)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
-  if($('#modal').classList.contains('show'))closeForm();else if($('#full').classList.contains('show'))closeFull();else if(!$('#metronomo').hidden)closeMetro();else if(!$('#songpage').hidden)closeSong()});
+  if($('#full').classList.contains('show'))closeFull();else if(!$('#metronomo').hidden)closeMetro();else if(!$('#songpage').hidden)closeSong();else if(!$('#neckpage').hidden)closeNeck()});
 
 /* ---------- audio ---------- */
 let ctx;const AC=()=>ctx||(ctx=new (window.AudioContext||window.webkitAudioContext)());
@@ -338,10 +291,10 @@ const freq=m=>440*2**((m-69)/12);
 
 /* ---------- metrónomo ---------- */
 let bpm=100,playing=false,nextT=0,tick=0,timer=null,taps=[];
-function fabText(){$('#fab').textContent=playing?'■ '+bpm+' BPM':'♩ Metrónomo';$('#fab').classList.toggle('on',playing)}
-function openMetro(){$('#metronomo').hidden=false;$('#fab').hidden=true;$('#fab').setAttribute('aria-expanded','true');$('#play').focus()}
-function closeMetro(){$('#metronomo').hidden=true;$('#fab').hidden=false;$('#fab').setAttribute('aria-expanded','false');fabText()}
-$('#fab').addEventListener('click',openMetro);$('#mclose').addEventListener('click',closeMetro);
+function fabText(){$('#navmetro').textContent=playing?'■ '+bpm+' BPM':'♩ Metrónomo';$('#navmetro').classList.toggle('on',playing)}
+function openMetro(){$('#metronomo').hidden=false;$('#navmetro').setAttribute('aria-expanded','true');$('#play').focus()}
+function closeMetro(){$('#metronomo').hidden=true;$('#navmetro').setAttribute('aria-expanded','false');fabText()}
+$('#mclose').addEventListener('click',closeMetro);
 function setBpm(v){bpm=Math.min(260,Math.max(30,Math.round(v)));$('#bpmv').textContent=bpm;$('#bpmr').value=bpm;fabText()}
 const beatsPer=()=>+$('#sig').value.split('/')[0];
 function buildBeats(){$('#beats').innerHTML=Array.from({length:beatsPer()},(_,i)=>`<i class="${i?'':'acc'}"></i>`).join('')}

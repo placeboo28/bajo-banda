@@ -201,7 +201,9 @@ const inAct=(s,v)=>!s.hidden&&(v==='all'||(s.acts||[]).includes(v));
 const nm=i=>($('#names').value==='en'?EN:LAT)[((i%12)+12)%12];
 const keyName=s=>nm(s.root)+(s.mode==='menor'?' menor':' mayor');
 const tabsOf=s=>[s,...(s.inc||[]).map(id=>st.songs.find(x=>x.id===id)).filter(Boolean)].filter(x=>x.tab&&x.tab.trim()).map(x=>(s.inc?'── '+x.t+' ──\n\n':'')+x.tab.trim()).join('\n\n');
-const sheetText=s=>[s.est&&s.est.trim(),tabsOf(s)].filter(Boolean).join('\n\n────────────\n\n');
+let mine={};try{mine=JSON.parse(localStorage.getItem('bajo-notas')||'{}')||{}}catch(e){}
+const saveMine=()=>{try{localStorage.setItem('bajo-notas',JSON.stringify(mine));return true}catch(e){return false}};
+const sheetText=s=>[(mine[s.id]||'').trim()&&'MIS NOTAS\n'+mine[s.id].trim(),s.est&&s.est.trim(),tabsOf(s)].filter(Boolean).join('\n\n────────────\n\n');
 
 /* ---------- guardar ---------- */
 let saveT;
@@ -259,11 +261,14 @@ function renderPage(){
   $('#pbody').innerHTML=`<div class="muted">${esc(s.a)}${acts.length?' · '+esc(acts.join(', ')):''}</div>
   <div class="facts"><span>Tono <strong>${esc(keyName(s))}</strong></span><span><strong>${esc(s.bpm)}</strong> BPM</span><span>Compás <strong>${esc(s.sig)}</strong></span><span class="tag ${esc(s.status)}">${esc(s.status)}</span></div>
   <div class="actions"><button class="pri wide" data-act="full" ${has?'':'disabled'}>⛶ ${has?'Ver acordes a pantalla completa':'Aún no hay acordes ni tablatura'}</button><button data-act="metro">♩ Metrónomo a ${esc(s.bpm)}</button><button data-act="neck">Escala en el mástil</button>${/^https:\/\//.test(s.url||'')?`<a class="weblink" href="${esc(s.url)}" target="_blank" rel="noopener">↗ Abrir acordes en la web (${esc(new URL(s.url).hostname.replace(/^www\./,''))})</a>`:''}</div>
+  <div class="box"><h3>Mis notas</h3><div class="muted" style="margin:-2px 0 8px">Solo las ves tú, en este aparato. Salen también arriba en pantalla completa.</div><textarea id="mynotes" class="mono" style="min-height:110px" placeholder="Escribe aquí lo que quieras recordar de este tema">${esc(mine[s.id]||'')}</textarea><div class="muted" id="mysaved" style="margin-top:6px"></div></div>
   ${s.est?`<div class="box"><h3>Acordes y estructura</h3><pre>${esc(s.est)}</pre></div>`:''}
   ${tabsOf(s)?`<div class="box"><h3>Tablatura y letra</h3><pre>${esc(tabsOf(s))}</pre></div>`:''}
   ${s.notes?`<div class="box"><h3>Notas</h3><p>${esc(s.notes)}</p></div>`:''}
   <div class="box"><h3>Buscar</h3><div class="links"><a href="https://www.songsterr.com/?pattern=${q}" target="_blank" rel="noopener">Tablatura de bajo en Songsterr</a><a href="https://www.ultimate-guitar.com/search.php?search_type=title&amp;value=${q}" target="_blank" rel="noopener">Ultimate Guitar</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Escuchar en Spotify</a></div></div>`;
 }
+$('#pbody').addEventListener('input',e=>{if(e.target.id!=='mynotes')return;const v=e.target.value;if(v.trim())mine[cur]=v;else delete mine[cur];$('#mysaved').textContent=saveMine()?'Guardado en este aparato':'No se ha podido guardar en este aparato';renderFullBtn()});
+function renderFullBtn(){const s=st.songs.find(x=>x.id===cur),b=$('#pbody [data-act=full]');if(!s||!b)return;const h=!!sheetText(s);b.disabled=!h;b.textContent='⛶ '+(h?'Ver acordes a pantalla completa':'Aún no hay acordes ni tablatura')}
 $('#pbody').addEventListener('click',e=>{
   const a=e.target.closest('button')?.dataset.act,s=st.songs.find(x=>x.id===cur);if(!a||!s)return;
   if(a==='full')openFull(s);
